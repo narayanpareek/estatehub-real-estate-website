@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EstateHub - Discover premium homes, apartments and luxury properties across India.">
+    <title>EstateHub | Premium Real Estate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Announcement -->
+    <div class="announcement">
+        Discover exceptional properties across India.
+        <a href="#properties">Explore our collection →</a>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#home" class="logo">
+            ESTATE<span>HUB</span><small>.</small>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#properties">Properties</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="saved-link" id="favoritesLink">
+                ♡ <span>Saved</span>
+                <b id="favoriteCount">0</b>
+            </button>
+            <a href="#contact" class="nav-contact">Let's Talk ↗</a>
+        </div>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <span class="eyebrow light">YOUR NEXT CHAPTER STARTS HERE</span>
+
+                <h1>Find a place<br>to call <em>home.</em></h1>
+
+                <p>
+                    Thoughtfully selected properties. Exceptional locations.
+                    A better way to find your perfect home.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#properties" class="gold-btn">Explore Properties ↗</a>
+                    <a href="#about" class="hero-text-link">Discover EstateHub →</a>
+                </div>
+            </div>
+
+            <div class="hero-bottom">
+                <span>CURATED HOMES. MEANINGFUL LIVING.</span>
+                <span>01 — 04 / PREMIUM COLLECTION</span>
+            </div>
+
+            <!-- Search -->
+            <div class="search-panel">
+                <div class="search-item">
+                    <label for="locationSearch">LOCATION</label>
+                    <input type="search" id="locationSearch" placeholder="City or neighbourhood">
+                </div>
+
+                <div class="search-item">
+                    <label for="typeFilter">PROPERTY TYPE</label>
+                    <select id="typeFilter">
+                        <option value="all">All properties</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="House">Independent house</option>
+                        <option value="Villa">Luxury villa</option>
+                    </select>
+                </div>
+
+                <div class="search-item">
+                    <label for="priceFilter">MAXIMUM BUDGET</label>
+                    <select id="priceFilter">
+                        <option value="all">Any budget</option>
+                        <option value="5000000">Up to ₹50 Lakh</option>
+                        <option value="10000000">Up to ₹1 Crore</option>
+                        <option value="20000000">Up to ₹2 Crore</option>
+                        <option value="50000000">Up to ₹5 Crore</option>
+                    </select>
+                </div>
+
+                <button class="search-btn" id="searchBtn">
+                    Search Properties <span>↗</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+            <div class="stat-item">
+                <h2>500<span>+</span></h2>
+                <p>Properties Listed</p>
+            </div>
+            <div class="stat-item">
+                <h2>350<span>+</span></h2>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+                <h2>50<span>+</span></h2>
+                <p>Prime Locations</p>
+            </div>
+            <div class="stat-item">
+                <h2>10<span>+</span></h2>
+                <p>Years of Experience</p>
+            </div>
+        </section>
+
+        <!-- Properties -->
+        <section class="properties section" id="properties">
+            <div class="section-top">
+                <div>
+                    <span class="eyebrow">OUR COLLECTION</span>
+                    <h2>Spaces worth <em>living in.</em></h2>
+                    <p>Discover properties selected for quality, comfort and location.</p>
+                </div>
+
+                <a href="#properties" class="outline-link" id="showAllBtn">
+                    View all properties ↗
+                </a>
+            </div>
+
+            <div class="listing-toolbar">
+                <p id="propertyCount">Showing properties</p>
+
+                <div class="toolbar-right">
+                    <label for="sortFilter">Sort by:</label>
+                    <select id="sortFilter">
+                        <option value="featured">Featured</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="property-grid" id="propertyGrid"></div>
+
+            <div class="empty-state" id="noResults" hidden>
+                <h3>No properties found</h3>
+                <p>Try another location or change your filters.</p>
+                <button id="resetFilters" class="gold-btn">Clear Filters</button>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about section" id="about">
+            <div class="about-visual">
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000"
+                    alt="Contemporary luxury residence"
+                    loading="lazy">
+
+                <div class="image-caption">
+                    <span>DESIGNED FOR BETTER LIVING</span>
+                    <strong>Where comfort meets elegance.</strong>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <span class="eyebrow">THE ESTATEHUB DIFFERENCE</span>
+                <h2>More than a property. <em>A place to belong.</em></h2>
+
+                <p>
+                    Finding a home is one of life's most meaningful decisions.
+                    We make that journey simpler through carefully selected
+                    properties and a more thoughtful experience.
+                </p>
+
+                <div class="about-points">
+                    <div>
+                        <span>01</span>
+                        <p><strong>Carefully Selected</strong>Properties chosen with attention to quality.</p>
+                    </div>
+                    <div>
+                        <span>02</span>
+                        <p><strong>Location Focused</strong>Discover homes in desirable neighbourhoods.</p>
+                    </div>
+                    <div>
+                        <span>03</span>
+                        <p><strong>Personal Assistance</strong>Guidance throughout your property search.</p>
+                    </div>
+                </div>
+
+                <a href="#contact" class="dark-btn">Get to know us ↗</a>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section class="services section">
+            <div class="section-top centered">
+                <div>
+                    <span class="eyebrow">WHAT WE OFFER</span>
+                    <h2>A better way to <em>find home.</em></h2>
+                    <p>Everything you need to make a confident property decision.</p>
+                </div>
+            </div>
+
+            <div class="service-grid">
+                <article class="service-card">
+                    <div class="service-icon">⌂</div>
+                    <h3>Residential Properties</h3>
+                    <p>Find thoughtfully designed apartments, independent homes and villas.</p>
+                    <a href="#properties">Explore homes ↗</a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">◇</div>
+                    <h3>Property Consultation</h3>
+                    <p>Get assistance in discovering properties that match your needs.</p>
+                    <a href="#contact">Talk to us ↗</a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">◎</div>
+                    <h3>Location Discovery</h3>
+                    <p>Explore properties in convenient and desirable neighbourhoods.</p>
+                    <a href="#properties">Find locations ↗</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact section" id="contact">
+            <div class="contact-info">
+                <span class="eyebrow light">LET'S START A CONVERSATION</span>
+                <h2>Your dream home is closer than you think.</h2>
+                <p>
+                    Tell us what you're looking for. Our team would be happy
+                    to help you explore the possibilities.
+                </p>
+
+                <div class="contact-detail">
+                    <span>EMAIL</span>
+                    <a href="mailto:hello@estatehub.com">hello@estatehub.com</a>
+                </div>
+
+                <div class="contact-detail">
+                    <span>PHONE</span>
+                    <a href="tel:+919876543210">+91 98765 43210</a>
+                </div>
+
+                <div class="contact-detail">
+                    <span>LOCATION</span>
+                    <p>India</p>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <h3>Send an enquiry</h3>
+                <p>Fill in your details and tell us how we can help.</p>
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required maxlength="80">
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number" required maxlength="15">
+
+                <label for="message">Your Message</label>
+                <textarea id="message" rows="4" placeholder="Tell us what property you're looking for..." required maxlength="1000"></textarea>
+
+                <button type="submit" class="gold-btn">Submit Enquiry ↗</button>
+                <p id="formMessage" aria-live="polite"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div>
+                <a href="#home" class="logo footer-logo">ESTATE<span>HUB</span><small>.</small></a>
+                <p>Thoughtful spaces. Meaningful living.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>EXPLORE</h4>
+                <a href="#home">Home</a>
+                <a href="#properties">Properties</a>
+                <a href="#about">About Us</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>CONNECT</h4>
+                <a href="#contact">Contact</a>
+                <a href="mailto:pareeknarayan829@gmail.com">Email Us</a>
+                <a href="tel:+916376695445">Call Us</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> EstateHub. All rights reserved.</p>
+            <p>Designed for better living.</p>
+        </div>
+    </footer>
+
+    <!-- Property Details Modal -->
+    <div class="modal" id="propertyModal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="closeModal" aria-label="Close dialog">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
